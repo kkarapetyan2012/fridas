@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* optional: your global styles */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  .app-container {
+    @apply w-full max-w-[1920px] mx-auto px-4;
+  }
+  /* input block */
+  .input-wrapper {
+    @apply relative w-full sm:w-[358px] ml-auto;
+  }
+  .input-icon-block {
+    @apply absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none ml-[12px];
+  }
+  .input-img {
+    @apply w-[24px] h-[24px] text-[#2E2E2E];
+  }
+  .input {
+    @apply block w-full py-4 pr-4 pl-14 text-base leading-6 text-[#7D7F7E];
+    @apply border border-white focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-gray-500 rounded-[360px] bg-white/50;
+  }
+  /* hero block */
+  .hero-container {
+    /* @apply relative rounded-[24px] mt-4 border-2 border-white  overflow-hidden cursor-pointer */
+    @apply relative rounded-[24px] mt-4 border-2 border-white overflow-hidden w-full h-[60vh] sm:h-[480px] md:h-[560px] lg:h-[640px];
+  }
+  .hero-img {
+    @apply object-cover rounded-[24px];
+  }
+  .img-action {
+    @apply absolute right-[12px] top-[12px] w-[32px] h-[32px] border border-white;
+    @apply rounded-[50%] bg-white/50 flex justify-center items-center z-[2] cursor-pointer;
+  }
+  .hero-desc {
+    @apply absolute bottom-[24px] px-6 w-full;
+  }
+  .hero-title {
+    /* @apply font-geometria font-medium */
+    @apply text-[#2E2E2E];
+  }
+  .hero-txt {
+    /* @apply font-geometria font-light */
+    @apply text-[#2E2E2E] font-[16px];
+  }
+  /* hpme page product*/
+  .home-page-product-list {
+    @apply flex flex-wrap;
+  }
+  .home-page-product-item {
+    @apply w-1/2 md:w-1/4 lg:w-1/5 px-2; 
+  }
+  .home-page-product-item-wrraper {
+    @apply relative border border-white overflow-hidden my-2; 
+  }
+  .home-page-product-title {
+    @apply absolute bottom-[24px] left-[12px] text-base;
+  }
+  /**/
+  .prod-desc {
+    @apply px-4 pt-4 pb-6 bg-white;
+  }
+  .prod-title {
+    @apply text-[#2E2E2E] text-[14px];
+  }
+  .prod-price {
+    @apply mt-2;
+  }
+  .new-price {
+    @apply text-base text-[#2E2E2E] inline-block bg-[#F5F4F6] mr-2 rounded-[360px] px-2 py-1;
+  }
+  .old-price {
+    @apply text-sm text-[#9B9D9C] line-through;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
